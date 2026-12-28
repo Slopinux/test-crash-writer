@@ -1,6 +1,6 @@
 # test-crash-writer tests
 
-Shared rules, deadlines and quality gates: [TESTING.md](../TESTING.md).
+Shared rules, deadlines and quality gates: [TESTING.md](https://github.com/Slopinux/slopinux/blob/main/docs/TESTING.md).
 
 - `make test-crash-writer-test` (part of `make check`) — runs the program in a
   new directory below `build/`. It is killed while it writes: what it had called durable must be in its files, `verify` must accept
@@ -19,7 +19,7 @@ it wrote.
 
 ## Suites that stay in Slopinux/slopinux
 
-They boot the Stage 6 image, with programs of many components ([TESTING.md](../TESTING.md)):
+They boot the Stage 6 image, with programs of many components ([TESTING.md](https://github.com/Slopinux/slopinux/blob/main/docs/TESTING.md)):
 
 - `run-test-stage6-crash` stops the virtual machine while the program writes, three times, and is
   the only test of what a power cut leaves on a disk (D-080).
