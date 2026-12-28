@@ -25,5 +25,7 @@ None recorded.
 
 ## Next tasks
 
-1. Move to its own repository ([the steps](https://github.com/Slopinux/slopinux/blob/main/docs/DECENTRALIZATION.md#moving-a-component), D-265). The
-   files are ready; the first release there is 0.1.0. Nobody has created the repository yet.
+1. The first release from this repository, 0.1.0. An owner sets the tag and puts `release.tar` from CI on the
+   tag's release page. The package is never published in an official channel (D-265).
+2. In Slopinux/slopinux, take the program from that release, pinned by its SHA-256, and then remove the copy
+   there ([the steps](https://github.com/Slopinux/slopinux/blob/main/docs/DECENTRALIZATION.md#moving-a-component)).

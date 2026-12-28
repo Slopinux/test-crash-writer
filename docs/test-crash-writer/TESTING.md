@@ -10,9 +10,10 @@ Shared rules, deadlines and quality gates: [TESTING.md](https://github.com/Slopi
   Wrong arguments must be refused before anything is made. If `build/test` or an entry in it is a
   link, the test must change nothing behind it. The program that the recipe
   builds with `slopcc` must pass the same test.
-- In its own repository `make run-tests` boots Slopinux in QEMU and runs
+- `make run-tests` boots Slopinux in QEMU and runs
   `tests/test-crash-writer/boot.sl`, which kills the program while it writes and checks its files,
-  then empties the log, which must be noticed. Here `make run-test-sdk` runs it.
+  then empties the log, which must be noticed. In Slopinux/slopinux
+  `make run-test-sdk` runs it too.
 
 Neither can show that `fsync` is called where it has to be: a killed program loses nothing that
 it wrote.
