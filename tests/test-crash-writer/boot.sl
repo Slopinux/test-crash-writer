@@ -1,4 +1,4 @@
-# Boot test of stage6-crash-writer: in a booted Slopinux root starts it, kills it while it writes
+# Boot test of test-crash-writer: in a booted Slopinux root starts it, kills it while it writes
 # and checks what it left (D-265). The root filesystem here is in memory, so this is no power cut.
 set -eu
 
@@ -7,7 +7,7 @@ fail() {
     exit 1
 }
 
-stage6-crash-writer write /tmp/crash boot >/tmp/said &
+test-crash-writer write /tmp/crash boot >/tmp/said &
 writer=$!
 tries=0
 until grep -q -F "crash-writer: boot durable 160" /tmp/said; do
@@ -17,11 +17,11 @@ until grep -q -F "crash-writer: boot durable 160" /tmp/said; do
 done
 kill -9 "$writer" || fail "it ended by itself: $(tail -n 5 /tmp/said)"
 wait "$writer" || true
-said=$(stage6-crash-writer verify /tmp/crash boot) || fail "$said"
+said=$(test-crash-writer verify /tmp/crash boot) || fail "$said"
 
 # A log that lost everything must be noticed.
 : >/tmp/crash/boot.log
-if said=$(stage6-crash-writer verify /tmp/crash boot); then
+if said=$(test-crash-writer verify /tmp/crash boot); then
     fail "an empty log passes: $said"
 fi
 case "$said" in

@@ -1,4 +1,4 @@
-# stage6-crash-writer status
+# test-crash-writer status
 
 Only verified facts, current state only: replace outdated text, do not add a log
 (AGENTS.md §2). Older evidence: [STATUS-ARCHIVE.md](../STATUS-ARCHIVE.md).
@@ -10,13 +10,13 @@ Only verified facts, current state only: replace outdated text, do not add a log
 
 ## State
 
-### stage6-crash-writer
+### test-crash-writer
 
 - **State:** SYSTEM-TESTED
 - **Implemented:** `write` appends records and says which are on the disk, `verify` finds what is missing (D-080)
 - **Missing:** nothing known
-- **Builds:** `make stage6-crash-writer`; package `stage6-crash-writer` with `bin/stage6-crash-writer`, `test-only`: never in an official channel (D-265)
-- **Tests:** `stage6-crash-writer-test` 73 checks PASS 2026-12-25; power cuts: `run-test-stage6-crash`
+- **Builds:** `make test-crash-writer`; package `test-crash-writer` with `bin/test-crash-writer`, `test-only`: never in an official channel (D-265)
+- **Tests:** `test-crash-writer-test` 73 checks PASS 2026-12-25; power cuts: `run-test-stage6-crash`
 - **Known problems:** none recorded
 
 ## Known issues

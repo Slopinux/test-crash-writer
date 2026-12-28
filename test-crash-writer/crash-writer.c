@@ -4,8 +4,8 @@
  * and check after the next boot that everything acknowledged as durable survived.
  *
  * Usage:
- *   stage6-crash-writer write DIR TAG    append records to DIR/TAG.log until killed
- *   stage6-crash-writer verify DIR TAG   check DIR/TAG.log against DIR/TAG.state
+ *   test-crash-writer write DIR TAG    append records to DIR/TAG.log until killed
+ *   test-crash-writer verify DIR TAG   check DIR/TAG.log against DIR/TAG.state
  *
  * write: DIR is created (mode 0700) if missing and DIR/TAG.log must not exist yet.
  * Record i is 64 bytes, fully determined by TAG and i. After every BATCH records the
@@ -319,7 +319,7 @@ int main(int argc, char **argv)
 {
     if (argc != 4 || argv[2][0] != '/' || strlen(argv[2]) > MAX_DIR ||
         !valid_tag(argv[3])) {
-        (void)fprintf(stderr, "usage: stage6-crash-writer write|verify /DIR TAG\n"
+        (void)fprintf(stderr, "usage: test-crash-writer write|verify /DIR TAG\n"
                               "  TAG: 1-16 characters of a-z, 0-9 and '-'\n");
         return 2;
     }
@@ -327,6 +327,6 @@ int main(int argc, char **argv)
         return run_write(argv[2], argv[3]);
     if (strcmp(argv[1], "verify") == 0)
         return run_verify(argv[2], argv[3]);
-    (void)fprintf(stderr, "usage: stage6-crash-writer write|verify /DIR TAG\n");
+    (void)fprintf(stderr, "usage: test-crash-writer write|verify /DIR TAG\n");
     return 2;
 }

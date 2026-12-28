@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""stage6-crash-writer on the host: it writes until it is killed, and `verify` finds every loss.
+"""test-crash-writer on the host: it writes until it is killed, and `verify` finds every loss.
 
 Files made here, with the format written out again, must be read in the same way. What a power cut
 leaves behind is tested only in QEMU (run-test-stage6-crash in Slopinux/slopinux): SIGKILL loses
@@ -20,7 +20,7 @@ import threading
 import time
 
 RECORD, BATCH = 64, 16
-USAGE = "usage: stage6-crash-writer write|verify /DIR TAG\n"
+USAGE = "usage: test-crash-writer write|verify /DIR TAG\n"
 checks = 0
 
 
@@ -28,7 +28,7 @@ def check(ok, what):
     global checks
     checks += 1
     if not ok:
-        sys.exit(f"stage6-crash-writer-test: FAIL: {what}")
+        sys.exit(f"test-crash-writer-test: FAIL: {what}")
 
 
 def run(*arguments):
@@ -98,10 +98,10 @@ def test_links():
     """Another run of this test, with a link where its files used to be: `test` in the build
     directory, or the entry in it. What the link leads to must stay as it is. That run ends at its
     first check, because its program is `false`."""
-    for place in ("test", "test/stage6-crash-writer"):
-        with tempfile.TemporaryDirectory(dir=BUILD, prefix="stage6-crash-writer-test-") as work:
+    for place in ("test", "test/test-crash-writer"):
+        with tempfile.TemporaryDirectory(dir=BUILD, prefix="test-crash-writer-test-") as work:
             outside, build = Path(work, "outside"), Path(work, "build")
-            for path in (outside, outside / "stage6-crash-writer"):
+            for path in (outside, outside / "test-crash-writer"):
                 path.mkdir()
                 (path / "marker").write_text("of somebody else")
             outside.chmod(0o750)
@@ -218,13 +218,13 @@ def main():
     check(found == (1, "crash-writer: t FAIL: mkdir: No such file or directory\n", ""),
           f"no parent: {found}")
     test_links()
-    print(f"stage6-crash-writer-test: PASS ({checks} checks)")
+    print(f"test-crash-writer-test: PASS ({checks} checks)")
 
 
 if __name__ == "__main__":
     PROGRAM, BUILD = (Path(argument).resolve() for argument in sys.argv[1:])
     # New, so that nothing which is there already, or behind a link, is written or removed.
-    with tempfile.TemporaryDirectory(dir=BUILD, prefix="stage6-crash-writer-test-") as directory:
+    with tempfile.TemporaryDirectory(dir=BUILD, prefix="test-crash-writer-test-") as directory:
         TOP = Path(directory)
         os.chdir(TOP)
         main()

@@ -1,8 +1,8 @@
-# stage6-crash-writer tests
+# test-crash-writer tests
 
 Shared rules, deadlines and quality gates: [TESTING.md](../TESTING.md).
 
-- `make stage6-crash-writer-test` (part of `make check`) — runs the program in a
+- `make test-crash-writer-test` (part of `make check`) — runs the program in a
   new directory below `build/`. It is killed while it writes: what it had called durable must be in its files, `verify` must accept
   them, and a second `write` with the same tag must change nothing. Files that the test makes itself, with the format
   written out again, must give the right numbers: whole ones, half a record at the end, a missing
@@ -11,7 +11,7 @@ Shared rules, deadlines and quality gates: [TESTING.md](../TESTING.md).
   link, the test must change nothing behind it. The program that the recipe
   builds with `slopcc` must pass the same test.
 - In its own repository `make run-tests` boots Slopinux in QEMU and runs
-  `tests/stage6-crash-writer/boot.sl`, which kills the program while it writes and checks its files,
+  `tests/test-crash-writer/boot.sl`, which kills the program while it writes and checks its files,
   then empties the log, which must be noticed. Here `make run-test-sdk` runs it.
 
 Neither can show that `fsync` is called where it has to be: a killed program loses nothing that
